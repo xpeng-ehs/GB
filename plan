@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>英国苏格兰+伦敦深度游 · 完整行程单</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 15mm 12mm;
+            background-color: #ffffff;
+        }
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+            line-height: 1.5;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+        }
+        .header {
+            background-color: #00247d; /* British Blue */
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 5px solid #cf142b; /* British Red */
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 24pt;
+            letter-spacing: 2px;
+        }
+        .header p {
+            margin: 10px 0 0;
+            font-size: 11pt;
+            opacity: 0.9;
+        }
+        .container {
+            padding: 15px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        /* 轨迹地图容器 */
+        .map-container { 
+            background-color: #f8f9fa; 
+            border: 1px solid #ddd; 
+            border-radius: 8px; 
+            margin: 20px 0; 
+            padding: 20px; 
+            text-align: center;
+        }
+        .map-title { font-weight: bold; color: #00247d; margin-bottom: 15px; font-size: 12pt; }
+        
+        /* SVG 样式 */
+        .route-svg { width: 100%; max-width: 500px; height: auto; }
+        .dot { fill: #cf142b; }
+        .label { font-size: 14px; fill: #2c3e50; font-weight: bold; }
+        .line { stroke: #00247d; stroke-width: 1.5; stroke-dasharray: 4; fill: none; }
+        .plane-line { stroke: #cf142b; stroke-width: 2; fill: none; opacity: 0.6; }
+
+        .trip-info {
+            background-color: #f8f9fa;
+            border-left: 5px solid #00247d;
+            padding: 15px;
+            margin: 20px 0;
+            display: block;
+        }
+        .trip-info p {
+            margin: 5px 0;
+            font-size: 11pt;
+        }
+        .day-section {
+            margin-bottom: 30px;
+            page-break-inside: auto;
+        }
+        .day-title {
+            background-color: #2c3e50;
+            color: white;
+            padding: 8px 15px;
+            font-size: 13pt;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+            table-layout: fixed;
+        }
+        th {
+            background-color: #eee;
+            color: #333;
+            font-weight: bold;
+            text-align: left;
+            padding: 10px;
+            border: 1px solid #ddd;
+            font-size: 11pt;
+        }
+        td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            font-size: 10pt;
+            vertical-align: top;
+            word-wrap: break-word;
+        }
+        .time-col { width: 12%; font-weight: bold; color: #00247d; }
+        .activity-col { width: 35%; font-weight: bold; }
+        .memo-col { width: 53%; color: #555; }
+
+        .guide-note {
+            background-color: #fff9db;
+            border: 1px solid #fab005;
+            padding: 10px;
+            margin-top: 5px;
+            font-size: 10pt;
+            border-radius: 4px;
+        }
+        .guide-note strong {
+            color: #e67e22;
+        }
+
+        .summary-section {
+            background-color: #fdf2f2;
+            border: 1px solid #f5c6cb;
+            padding: 20px;
+            margin-top: 40px;
+            border-radius: 8px;
+        }
+        .summary-section h2 {
+            color: #721c24;
+            margin-top: 0;
+            font-size: 15pt;
+            border-bottom: 2px solid #f5c6cb;
+            padding-bottom: 10px;
+        }
+        .tip-box {
+            display: block;
+            margin-top: 15px;
+            font-size: 10pt;
+        }
+        .tip-item {
+            margin-bottom: 8px;
+        }
+        .footer {
+            text-align: center;
+            font-size: 10pt;
+            color: #999;
+            margin-top: 50px;
+            padding-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🇬🇧 英国苏格兰+英格兰深度游全记录</h1>
+        <p>最终详细行程单 · 2026年4月25日 – 5月4日</p>
+    </div>
+
+    <div class="container">
+        <div class="trip-info">
+            <p><strong>导游：</strong> 小张</p>
+            <p><strong>团员：</strong> 小张+3人（含导游，每人1个托运箱+1个背包）</p>
+            <p><strong>状态：</strong> 机票、火车票、酒店、租车均已预订完毕</p>
+        </div>
+
+        <div class="map-container">
+            <div class="map-title">📍 旅行地理轨迹示意图 (Geographic Trajectory)</div>
+            <svg viewBox="0 0 400 550" class="route-svg">
+                <path d="M120 100 L180 80 L220 150 L180 200 L120 100" class="line" />
+                <path d="M220 150 L250 450" class="line" /> <path d="M250 450 L300 400" class="line" style="stroke:#27ae60;" /> <path d="M250 450 L270 510" class="line" style="stroke:#e67e22;" /> <path d="M380 500 Q 350 450, 250 450" class="plane-line" /> <circle cx="120" cy="100" r="5" class="dot" /> <text x="50" y="105" class="label">天空岛 Skye</text>
+                <circle cx="180" cy="80" r="5" class="dot" /> <text x="185" y="75" class="label">因弗内斯</text>
+                <circle cx="170" cy="120" r="4" class="dot" /> <text x="175" y="125" class="label" style="font-size:12px;">尼斯湖</text>
+                <circle cx="180" cy="200" r="5" class="dot" /> <text x="120" y="205" class="label">格拉斯哥</text>
+                <circle cx="220" cy="150" r="5" class="dot" /> <text x="225" y="155" class="label">爱丁堡</text>
+                <circle cx="250" cy="450" r="6" class="dot" style="fill:#00247d;"/> <text x="205" y="465" class="label" style="font-size:16px;">伦敦 London</text>
+                <circle cx="300" cy="400" r="5" class="dot" /> <text x="305" y="405" class="label">剑桥</text>
+                <circle cx="270" cy="510" r="5" class="dot" /> <text x="275" y="520" class="label">七姐妹白崖</text>
+                
+                <text x="300" y="540" style="font-size:11px; fill:#999;">灰色虚线: 陆路轨迹 | 红色线: 国际航线</text>
+            </svg>
+        </div>
+
+        <div class="day-section">
+            <div class="day-title">📅 第一天 · 4月25日（周六） · 广州 → 伦敦</div>
+            <table>
+                <thead>
+                    <tr><th class="time-col">时间</th><th class="activity-col">活动</th><th class="memo-col">备注</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>10:40</td><td>广州白云机场T2集合</td><td>建议提前3小时到达，办理登机及托运</td></tr>
+                    <tr><td>13:40</td><td>南方航空 CZ303 起飞</td><td>直飞伦敦希思罗，飞行约12小时40分钟</td></tr>
+                    <tr><td>19:20</td><td>抵达伦敦希思罗T4</td><td>当地时间。入境、取行李</td></tr>
+                    <tr><td>21:00</td><td>入住酒店</td><td><strong>Holiday Inn Express LONDON HEATHROW T4</strong><br>订单号 454397063357 | 含早餐</td></tr>
+                </tbody>
+            </table>
+            <div class="guide-note"><strong>导游提醒：</strong> 今晚早点休息，明天需赶早班机，建议06:00起床。</div>
+        </div>
+
+        <div class="day-section">
+            <div class="day-title">📅 第二天 · 4月26日（周日） · 伦敦 → 格拉斯哥 → 爱丁堡</div>
+            <table>
+                <thead>
+                    <tr><th class="time-col">时间</th><th class="activity-col">活动</th><th class="memo-col">备注</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>07:00</td><td>前往希思罗T5</td><td>坐免费摆渡车或Elizabeth线（约15-20分钟）</td></tr>
+                    <tr><td>08:10</td><td>英国航空 BA1476 起飞</td><td>含1件23kg托运行李/人</td></tr>
+                    <tr><td>09:35</td><td>抵达格拉斯哥</td><td>取行李出机场</td></tr>
+                    <tr><td>10:30</td><td>格拉斯哥半日游</td><td>推荐：乔治广场、格拉斯哥大教堂、现代艺术画廊</td></tr>
+                    <tr><td>15:30</td><td>坐火车前往爱丁堡</td><td>车程约50分钟，车票可现场购买</td></tr>
+                    <tr><td>17:00</td><td>入住酒店</td><td><strong>Hilton Edinburgh Carlton</strong><br>确认号 3434624460 | 不含早餐</td></tr>
+                    <tr><td>18:00</td><td>晚餐及夜游</td><td>推荐皇家一英里大道餐厅，体验苏格兰威士忌</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="day-section">
+            <div class="day-title">📅 第三天 · 4月27日（周一） · 爱丁堡全天游览</div>
+            <table>
+                <thead>
+                    <tr><th class="time-col">时间</th><th class="activity-col">活动</th><th class="memo-col">备注</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>09:30</td><td>爱丁堡城堡参观</td><td>需提前网上购票，游览约2小时</td></tr>
+                    <tr><td>12:00</td><td>皇家一英里漫步</td><td>参观圣吉尔斯大教堂、苏格兰议会</td></tr>
+                    <tr><td>14:30</td><td>荷里路德宫 (可选)</td><td>英女王行宫</td></tr>
+                    <tr><td>16:30</td><td>卡尔顿山看日落</td><td>经典打卡地，俯瞰爱丁堡全景</td></tr>
+                    <tr><td>20:00</td><td>返回酒店</td><td>继续入住 <strong>Hilton Edinburgh Carlton</strong></td></tr>
+                </tbody>
+            </table>
+            <div class="guide-note" style="border: 2px solid #cf142b;">
+                <strong>核心提醒：</strong> 今晚23:45后请务必激活明天（4月28日）的火车票！LNER App输入预订号 <strong>219036343129</strong> 点击激活。
+            </div>
+        </div>
+
+        <div class="day-section">
+            <div class="day-title">📅 第四天 · 4月28日（周二） · 爱丁堡 → 因弗内斯</div>
+            <table>
+                <thead>
+                    <tr><th class="time-col">时间</th><th class="activity-col">活动</th><th class="memo-col">备注</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>10:00</td><td>爱丁堡自由购物</td><td>推荐：王子街、羊绒围巾纪念品店</td></tr>
+                    <tr><td>14:30</td><td>到达火车站候车</td><td>车票已激活，请提前准备好二维码</td></tr>
+                    <tr><td>16:33</td><td>LNER火车出发</td><td>座位：Coach B, Seat 67, 70, 69（靠窗/过道）。沿途欣赏高地风光</td></tr>
+                    <tr><td>20:08</td><td>抵达因弗内斯</td><td>车程约3.5小时</td></tr>
+                    <tr><td>20:30</td><td>入住酒店</td><td><strong>皇家高地酒店 (Royal Highland Hotel)</strong> 出站即是 | 含早餐</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="day-section">
+            <div class="day-title">📅 第五天 · 4月29日（周三） · 因弗内斯 → 天空岛</div>
+            <table>
+                <thead>
+                    <tr><th class="time-col">时间</th><th class="activity-col">活动</th><th class="memo-col">备注</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>10:00</td><td>Sixt 租车取车</td><td>因弗内斯机场，车型：Volvo XC40 或同级 SUV</td></tr>
+                    <tr><td>12:30</td><td>爱莲朵南城堡</td><td>停车拍照约30分钟，高地最著名城堡外观</td></tr>
+                    <tr><td>15:30</td><td>入住酒店</td><td><strong>Tongadale Hotel</strong>（波特里）<br>订单号 WTB1A0B6CA | 含早餐</td></tr>
+                    <tr><td>16:30</td><td>天空岛半日游</td><td>自驾游览老人峰（Old Man of Storr）、力特瀑布</td></tr>
+                </tbody>
+            </table>
+            <div class="guide-note"><strong>导游提醒：</strong> 天空岛单车道多，会车时注意让行点（Passing Place）。今晚请在波特里加满油。</div>
+        </div>
+
+        <div class="day-section">
+            <div class="day-title">📅 第六天 · 4月30日（周四） · 天空岛 → 尼斯湖</div>
+            <table>
+                <thead>
+                    <tr><th class="time-col">时间</th><th class="activity-col">活动</th><th class="memo-col">备注</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>09:30</td><td>奎雷因 (Quiraing)</td><td>壮丽的高地地貌徒步、苏格兰裙岩崖</td></tr>
+                    <tr><td>13:30</td><td>离开天空岛</td><td>经A87转A82前往尼斯湖，车程约2.5小时</td></tr>
+                    <tr><td>16:00</td><td>抵达尼斯湖</td><td>可选：尼斯湖游船寻找水怪，或参观厄克特城堡废墟</td></tr>
+                    <tr><td>17:30</td><td>入住酒店</td><td><strong>尼斯湖住宿酒店</strong>（家庭房） | 不含早餐</td></tr>
+                </tbody>
+            </table>
+            <div class="guide-note"><strong>导游提醒：</strong> 湖区蚊虫可能较多，请备好驱蚊液。</div>
+        </div>
+
+        <div class="day-section">
+            <div class="day-title">📅 第七天 · 5月1日（周五） · 因弗内斯 → 伦敦</div>
+            <table>
+                <thead>
+                    <tr><th class="time-col">时间</th><th class="activity-col">活动</th><th class="memo-col">备注</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>09:00</td><td>出发去机场</td><td>从尼斯湖前往因弗内斯机场</td></tr>
+                    <tr><td>14:30</td><td>Sixt 还车</td><td>请务必准时还车，检查油箱及私人物品</td></tr>
+                    <tr><td>15:20</td><td>英国航空 BA1425</td><td>起飞前往伦敦，飞行约1.5小时</td></tr>
+                    <tr><td>16:50</td><td>抵达希思罗T5</td><td>坐地铁前往市区</td></tr>
+                    <tr><td>18:00</td><td>入住酒店</td><td><strong>Hilton London Olympia</strong><br>确认号 3434291569 | 不含早餐</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="day-section">
+            <div class="day-title">📅 第八天 · 5月2日（周六） · 伦敦 → 七姐妹白崖 → 伦敦</div>
+            <table>
+                <thead>
+                    <tr><th class="time-col">时间</th><th class="activity-col">活动</th><th class="memo-col">备注</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>08:30</td><td>前往火车站</td><td>从酒店前往 London Victoria 或 London Bridge</td></tr>
+                    <tr><td>09:30</td><td>乘火车南下</td><td>前往 Seaford / Eastbourne，车程约1.5小时</td></tr>
+                    <tr><td>11:30</td><td><strong>七姐妹白崖远足</strong></td><td>从 Birling Gap 到 Beachy Head，欣赏壮丽的白垩岩海岸线</td></tr>
+                    <tr><td>13:00</td><td>野餐午餐</td><td>在崖顶欣赏英吉利海峡风光用餐</td></tr>
+                    <tr><td>18:30</td><td>返回伦敦市区</td><td>推荐在泰晤士河南岸享用晚餐，夜宿 Hilton London Olympia</td></tr>
+                </tbody>
+            </table>
+            <div class="guide-note"><strong>导游提醒：</strong> 悬崖边风大且气温较低，建议穿着您的专业防风长裤以应对多变的海风。注意安全，切勿太靠近悬崖边缘。</div>
+        </div>
+
+        <div class="day-section">
+            <div class="day-title">📅 第九天 · 5月3日（周日） · 剑桥 或 伦敦深度游</div>
+            <table>
+                <thead>
+                    <tr><th class="time-col">方案</th><th class="activity-col">活动</th><th class="memo-col">备注</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>方案A</strong></td><td><strong>剑桥一日游</strong></td><td>国王学院、三一学院、徐志摩诗碑、康河撑篙</td></tr>
+                    <tr><td><strong>方案B</strong></td><td><strong>伦敦经典地标</strong></td><td>白金汉宫换岗、大英博物馆、泰晤士河游船</td></tr>
+                    <tr><td>18:00</td><td>换酒店入住</td><td>统一搬至：<strong>Hilton London Kensington</strong><br>确认号：3440452233 | 不含早餐</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="day-section">
+            <div class="day-title">📅 第十天 · 5月4日（周一） · 伦敦 → 广州</div>
+            <table>
+                <thead>
+                    <tr><th class="time-col">时间</th><th class="activity-col">活动</th><th class="memo-col">备注</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>09:00</td><td>退房寄存行李</td><td>最后半天自由活动</td></tr>
+                    <tr><td>10:00</td><td>最后补货/游览</td><td>推荐：Harrods百货购物，或Borough Market体验美食</td></tr>
+                    <tr><td>13:30</td><td>前往希思罗T4</td><td>地铁Piccadilly线直达（约45分钟）或打车</td></tr>
+                    <tr><td>16:00</td><td>到达机场</td><td>办理退税、值机。非欧盟居民购物可退税，需预留排队时间</td></tr>
+                    <tr><td>22:10</td><td>南方航空 CZ304</td><td>直飞广州白云机场，次日16:55抵达</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="summary-section">
+            <h2>📋 重要信息汇总</h2>
+            
+           
+
+            <h3>所有已订订单备忘</h3>
+            <table>
+                <tr><th>项目</th><th>确认号/订单号</th><th>备注</th></tr>
+                <tr><td>4.25 伦敦T4智选假日</td><td>454397063357</td><td>已付</td></tr>
+                <tr><td>4.26-27 爱丁堡希尔顿</td><td>3434624460 / 3435216338</td><td>需到店付</td></tr>
+                <tr><td>4.28 LNER火车</td><td>219036343129</td><td>需4.27深夜激活</td></tr>
+                <tr><td>4.29 波特里Tongadale</td><td>WTB1A0B6CA</td><td>到店付£175</td></tr>
+                <tr><td>5.1-2 伦敦Olympia希尔顿</td><td>3434291569 / 已补订</td><td>两晚</td></tr>
+                <tr><td>5.3 伦敦Kensington希尔顿</td><td>3440452233</td><td>已订</td></tr>
+                <tr><td>Sixt租车 (XC40)</td><td>请确认订单号</td><td>因弗内斯机场取还</td></tr>
+            </table>
+
+            <h3>旅行小贴士</h3>
+            <div class="tip-box">
+                <div class="tip-item">⚡ <strong>电压：</strong> 英标三脚插头（220V），请带好转换器。</div>
+                <div class="tip-item">📶 <strong>网络：</strong> 导游提供移动WiFi，建议自备当地SIM卡（EE/O2）备用。</div>
+                <div class="tip-item">🌦️ <strong>天气：</strong> 苏格兰约5-12℃，伦敦约10-18℃，白崖海风大，需带防风外套。</div>
+                <div class="tip-item">💷 <strong>支付：</strong> 现金带300-500英镑即可，绝大多数地方支持 Apple Pay/Contactless 信用卡。小费通常10-15%。</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            祝各位小伙伴旅途平安、玩得开心！🎉<br>
+            Designed by Guide Xiao Zhang
+        </div>
+    </div>
+</body>
+</html>
